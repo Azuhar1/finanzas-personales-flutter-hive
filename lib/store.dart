@@ -7,6 +7,7 @@
 // Las pantallas llaman a estos métodos en vez de usar las cajas directamente.
 
 import 'package:hive_flutter/hive_flutter.dart';
+
 import 'domain.dart';
 
 class FinanceStore {
@@ -18,17 +19,20 @@ class FinanceStore {
   final Box<dynamic> settings;
 
   // Salida: todos los movimientos, del más reciente al más antiguo.
-  List<Movement> get all => movements.keys
-      .map((key) => Movement.fromMap(key as int, movements.get(key) as Map))
-      .toList()
-    ..sort((a, b) {
-      final byDate = b.date.compareTo(a.date);
-      return byDate != 0 ? byDate : b.id!.compareTo(a.id!);
-    });
+  List<Movement> get all =>
+      movements.keys
+          .map((key) => Movement.fromMap(key as int, movements.get(key) as Map))
+          .toList()
+        ..sort((a, b) {
+          final byDate = b.date.compareTo(a.date);
+          return byDate != 0 ? byDate : b.id!.compareTo(a.id!);
+        });
 
   // Salida: las categorías guardadas, o las predeterminadas si no hay ninguna.
-  List<String> get categories =>
-      List<String>.from(settings.get('categories', defaultValue: <String>[
+  List<String> get categories => List<String>.from(
+    settings.get(
+      'categories',
+      defaultValue: <String>[
         'Alimentación',
         'Transporte',
         'Vivienda',
@@ -36,7 +40,9 @@ class FinanceStore {
         'Entretenimiento',
         'Salario',
         'Otros',
-      ]) as List);
+      ],
+    ) as List,
+  );
 
   // Entrada: el nombre de la categoría nueva.
   // Proceso: valida el largo, el nombre reservado y los duplicados.
