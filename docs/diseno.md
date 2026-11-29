@@ -1,17 +1,5 @@
 # Diseño inicial
 
-## Bocetos de las pantallas
-
-Bocetos a mano de las cinco pantallas antes de programar:
-
-| Pantalla | Boceto |
-|---|---|
-| Inicio | ![Inicio](bocetos/inicio.png) |
-| Historial | ![Historial](bocetos/historial.png) |
-| Presupuesto | ![Presupuesto](bocetos/presupuesto.png) |
-| Reportes | ![Reportes](bocetos/reportes.png) |
-| Nuevo/editar movimiento | ![Formulario](bocetos/formulario.png) |
-
 ## Historias de usuario
 
 1. Como usuario, quiero registrar un gasto con su categoría y fecha para saber

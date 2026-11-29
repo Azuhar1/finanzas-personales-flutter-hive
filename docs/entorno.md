@@ -1,8 +1,8 @@
 # Entorno de desarrollo
 
-Proyecto: **Mis finanzas** (finanzas_personales)
-Autor: Ryan Gómez
-Curso: COMP 2850 – Computación Móvil
+- Proyecto: **Mis finanzas** (finanzas_personales)
+- Autor: Ryan Gómez
+- Curso: COMP 2850 – Computación Móvil
 
 ## Computadora
 
@@ -53,9 +53,9 @@ Se guardó `pubspec.lock` para conservar las versiones exactas.
 
 ## Captura
 
-Aplicación inicial ejecutándose en el dispositivo:
+Aplicación ejecutándose en el emulador Pixel 10:
 
-![Aplicación inicial](capturas/app-inicial.png)
+![Aplicación en el emulador](capturas/inicio.png)
 
 ## Pregunta de comprensión
 
