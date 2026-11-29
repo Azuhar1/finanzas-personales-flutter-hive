@@ -1,30 +1,56 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
+import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-
+import 'package:hive_flutter/hive_flutter.dart';
 import 'package:finanzas_personales/main.dart';
+import 'package:finanzas_personales/store.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
-
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
-
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
-
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+  late Directory directory;
+  late FinanceStore store;
+  setUp(() async {
+    directory = await Directory.systemTemp.createTemp('finanzas_ui_');
+    Hive.init(directory.path);
+    store = FinanceStore(
+        await Hive.openBox('ui_movements'), await Hive.openBox('ui_settings'));
+  });
+  tearDown(() async {
+    await Hive.close();
+    await directory.delete(recursive: true);
+  });
+  testWidgets('Registra un gasto y permite editarlo desde el historial',
+      (tester) async {
+    await tester.pumpWidget(FinanceApp(store: store));
+    await tester.tap(find.byTooltip('Nuevo movimiento'));
+    await tester.pumpAndSettle();
+    await tester.enterText(
+        find.widgetWithText(TextFormField, 'Cantidad en USD'), '85.00');
+    await tester.enterText(
+        find.widgetWithText(TextFormField, 'Descripción (opcional)'), 'Compra');
+    await tester.runAsync(() async {
+      final changed = store.movements.watch().first;
+      await tester.tap(find.text('Guardar'));
+      await changed;
+      await store.movements.flush();
+    });
+    await tester.pumpAndSettle();
+    expect(store.all.single.cents, 8500);
+    await tester.tap(find.text('Historial'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Alimentación · \$85.00'));
+    await tester.pumpAndSettle();
+    expect(find.text('Editar movimiento'), findsOneWidget);
+    await tester.enterText(
+        find.widgetWithText(TextFormField, 'Cantidad en USD'), '90.00');
+    await tester.runAsync(() async {
+      final changed = store.movements.watch().first;
+      await tester.tap(find.text('Guardar'));
+      await changed;
+      await store.movements.flush();
+    });
+    await tester.pumpAndSettle();
+    expect(store.all.single.cents, 9000);
+    expect(store.all.length, 1);
+    await tester.pumpWidget(const SizedBox());
   });
 }
