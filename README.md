@@ -181,8 +181,15 @@ Hive* del curso COMP 2850 (Prof. Javier A. Dastas). La construí por etapas a
 partir de ese anexo, le añadí los comentarios de cada archivo y la verifiqué con
 las pruebas automatizadas y manuales de este repositorio.
 
+También usé Claude, un asistente de IA de Anthropic, como apoyo: me ayudó a
+transcribir y comentar el código del anexo, a correr las pruebas en el emulador
+y a redactar borradores de la documentación. Revisé el resultado antes de
+entregarlo.
+
 Fuentes consultadas:
 
+- Anthropic. (2026). *Claude* (Opus 5.5) [Modelo de lenguaje grande].
+  https://claude.ai
 - Dart. (s. f.). *dart format*. https://dart.dev/tools/dart-format
 - Flutter. (s. f.). *Flutter documentation*. https://docs.flutter.dev/
 - GitHub. (s. f.). *Adding locally hosted code to GitHub*.
