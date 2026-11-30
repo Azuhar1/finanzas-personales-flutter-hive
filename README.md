@@ -79,7 +79,8 @@ test/
   widget_test.dart     Prueba de interfaz: registrar y editar un gasto
 docs/
   entorno.md           Entorno, versiones y dispositivo
-  diseno.md            Historias de usuario
+  diseno.md            Bocetos e historias de usuario
+  bocetos/             Bocetos a mano de las pantallas
   pruebas-manuales.md  Registro de pruebas manuales M01–M14
   reflexion.md         Reflexión individual
   capturas/            Capturas de la aplicación

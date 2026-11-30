@@ -1,5 +1,12 @@
 # Diseño inicial
 
+## Bocetos de las pantallas
+
+Bocetos a mano de las cinco pantallas: Inicio, Historial, Presupuesto,
+Reportes y el formulario de nuevo movimiento.
+
+![Bocetos de las cinco pantallas](bocetos/bocetos.png)
+
 ## Historias de usuario
 
 1. Como usuario, quiero registrar un gasto con su categoría y fecha para saber
