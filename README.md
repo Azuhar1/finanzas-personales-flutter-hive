@@ -200,5 +200,5 @@ Fuentes consultadas:
 
 ## 9. Video y entrega
 
-- Video de presentación: se añade después de grabarlo.
+- Video de presentación: [Mis finanzas – Proyecto final COMP 2850](https://youtu.be/nL5hZQSH4No)
 - Etiqueta de entrega: [`v1.0.0`](https://github.com/Azuhar1/finanzas-personales-flutter-hive/releases/tag/v1.0.0)
